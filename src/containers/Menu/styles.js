@@ -1,3 +1,4 @@
+import { FiHome } from 'react-icons/fi'
 import { Link } from 'react-router-dom'
 
 import styled from 'styled-components'
@@ -86,6 +87,21 @@ export const ProductsContainer = styled.div`
 	justify-content: center;
 	max-width: 1280;
 	margin: 50px 5%;
+`
+
+export const HomeIcon = styled(FiHome)`
+	width: 30px;
+	height: 30px;
+	color: #fff;
+	cursor: pointer;
+	position: absolute;
+	z-index: 2;
+	top: 15px;
+	left: 15px;
+
+	&:hover {
+		color: #ff6600;
+	}
 `
 
 // animation: subirEDescer 2s ease-in-out infinite;
