@@ -24,6 +24,8 @@ export const UserProvider = ({ children }) => {
 		}
 	}, [])
 
+	// Parei na aula 35 de Criar o Header
+
 	return (
 		<UserContext.Provider value={{ userInfo, putUserData, logout }}>
 			{children}

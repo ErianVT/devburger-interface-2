@@ -11,6 +11,7 @@ export function Home() {
 			<Banner>
 				<h1>Seja Bem-Vindo(a)!</h1>
 			</Banner>
+
 			<Container>
 				<div>
 					<CategoriesCarousel />
