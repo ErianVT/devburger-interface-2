@@ -70,7 +70,6 @@ export function Register() {
 				toast.error(
 					'Ops, esse email já cadastrado! 😕 Faça login para continuar',
 				)
-				console.log(status)
 			} else {
 				throw new Error()
 			}

@@ -33,7 +33,7 @@ export const Title = styled.h1`
 	font-size: 32px;
 	font-weight: 700;
 	padding-bottom: 12px;
-	color: #61a120;
+	color: #68cf00;
 	text-align: center;
 	position: relative;
 
@@ -45,12 +45,12 @@ export const Title = styled.h1`
 		content: "";
 		width: 56px;
 		height: 4px;
-		background-color: #61a120;
+		background-color: #68cf00;
 	}
 `
 export const Content = styled.div`
 	display: grid;
-	grid-template-columns: 1fr 20%;
+	grid-template-columns: 1fr 30%;
 	gap: 40px;
 	width: 100%;
 	max-width: 1280px;

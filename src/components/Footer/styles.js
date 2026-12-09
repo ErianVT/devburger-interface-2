@@ -3,7 +3,7 @@ import styled from 'styled-components'
 export const Container = styled.div`
 	height: 50px;
 	background-color: #ef6001;
-	width: 100vw;
+	width: 100%;
 
 	display: flex;
 	align-items: center;
