@@ -29,30 +29,51 @@ export function CartResume() {
 			return {
 				id: product.id,
 				quantity: product.quantity,
+				price: product.price,
 			}
 		})
+
 		try {
-			const { status } = await api.post(
-				'/orders',
-				{ products },
-				{
-					validateStatus: () => true,
-				},
-			)
-			if (status === 201 || status === 200) {
-				setTimeout(() => {
-					navigate('/')
-				}, 2000)
-				toast.success('Pedido realizado com sucesso!!')
-				clearCart()
-			} else if (status === 409) {
-				toast.error('Falha ao realizar o seu pedido')
-			} else {
-				throw new Error()
-			}
-		} catch (error) {
-			toast.error('Ops, algo deu errado!😕, Tente novamente')
+			const { data } = await api.post('/create-payment-intent', { products })
+
+			navigate('/checkout', {
+				state: data,
+			})
+		} catch (err) {
+			toast.error('Erro, Tente novamente!!', {
+				position: 'top-center',
+				autoClose: 5000,
+				hideProgressBar: false,
+				closeOnClick: false,
+				pauseOnHover: true,
+				draggable: true,
+				progress: undefined,
+				theme: 'light',
+			})
 		}
+
+		// try {
+		// 	const { status } = await api.post(
+		// 		'/orders',
+		// 		{ products },
+		// 		{
+		// 			validateStatus: () => true,
+		// 		},
+		// 	)
+		// 	if (status === 201 || status === 200) {
+		// 		setTimeout(() => {
+		// 			navigate('/')
+		// 		}, 2000)
+		// 		toast.success('Pedido realizado com sucesso!!')
+		// 		clearCart()
+		// 	} else if (status === 409) {
+		// 		toast.error('Falha ao realizar o seu pedido')
+		// 	} else {
+		// 		throw new Error()
+		// 	}
+		// } catch (error) {
+		// 	toast.error('Ops, algo deu errado!😕, Tente novamente')
+		// }
 	}
 
 	return (

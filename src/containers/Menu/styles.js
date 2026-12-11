@@ -103,7 +103,3 @@ export const HomeIcon = styled(FiHome)`
 		color: #ff6600;
 	}
 `
-
-// animation: subirEDescer 2s ease-in-out infinite;
-
-// PAREI NA AULA 29
