@@ -14,7 +14,7 @@ export function CartResume() {
 
 	const [deliveryTax] = useState(500)
 
-	const { cartProducts, clearCart } = useCart()
+	const { cartProducts } = useCart()
 
 	useEffect(() => {
 		const sumAllItems = cartProducts.reduce((acc, current) => {
@@ -51,29 +51,6 @@ export function CartResume() {
 				theme: 'light',
 			})
 		}
-
-		// try {
-		// 	const { status } = await api.post(
-		// 		'/orders',
-		// 		{ products },
-		// 		{
-		// 			validateStatus: () => true,
-		// 		},
-		// 	)
-		// 	if (status === 201 || status === 200) {
-		// 		setTimeout(() => {
-		// 			navigate('/')
-		// 		}, 2000)
-		// 		toast.success('Pedido realizado com sucesso!!')
-		// 		clearCart()
-		// 	} else if (status === 409) {
-		// 		toast.error('Falha ao realizar o seu pedido')
-		// 	} else {
-		// 		throw new Error()
-		// 	}
-		// } catch (error) {
-		// 	toast.error('Ops, algo deu errado!😕, Tente novamente')
-		// }
 	}
 
 	return (
