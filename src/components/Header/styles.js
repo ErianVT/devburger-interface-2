@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import styled from 'styled-components'
 
 export const Container = styled.div`
-	background-color: #1f1f1f;
+	background-color: ${(props) => props.theme.mainBlack};
 	width: 100%;
 	height: 72px;
 	padding: 0 56px;
@@ -39,15 +39,16 @@ export const Navigation = styled.nav`
 `
 
 export const HeaderLink = styled(Link)`
-	color: ${(props) => (props.$isActive ? '#ff6600' : '#fff')};
-	border-bottom: ${(props) => (props.$isActive ? '1px solid #ff6600' : 'none')};
+	color: ${(props) =>
+		props.$isActive ? (props) => props.theme.orangeHeader : (props) =>  props.theme.white};
+	border-bottom: ${(props) => (props.$isActive ? `1px solid ${ (props) =>  props.theme.white}` : 'none')};
 	padding-bottom: 5px;
 	text-decoration: none;
 	font-size: 14px;
 	transition: color 200ms;
 
 	&:hover {
-		color: #ff6600;
+		color: ${(props) => props.theme.orangeHeader};
 	}
 `
 
@@ -65,19 +66,18 @@ export const Profile = styled.div`
 	font-size: 14px;
 
 	p {
-		color: #fff;
+		color: ${(props) => props.theme.white};
 		line-height: 90%;
 		font-weight: 300;
 
-		span {
+		span 
 			font-weight: 700;
-			color: #ff6600;
-		}
+			color: ${(props) => props.theme.orangeHeader};
 	}
 `
 
 export const Logout = styled.button`
-	color: #ff3205;
+	color: ${(props) => props.theme.orangeDark};
 	text-decoration: none;
 	font-weight: 700;
 	background-color: transparent;

@@ -15,7 +15,7 @@ export const ButtonGroup = styled.div`
 		justify-content: center;
 		height: 32px;
 		width: 32px;
-		color: #fff;
+		color: ${(props) => props.theme.white};
 		border: none;
 		border-radius: 4px;
 		background-color: #ffa200;

@@ -1,0 +1,16 @@
+export const standardTheme = {
+	buttonHover: '#145f14',
+	orange: '#ff8c05',
+	secondOrange: '#b57300',
+	orangeDark: '#ff3205',
+	white: '#fff',
+	strongColorText: '#363636',
+	mainBlack: '#1f1f1f',
+	footerOrange: '#ef6001',
+	orangeHeader: '#ff6600',
+	titleColor: '#75ea00',
+	colorBackgroundTable: '#484848',
+	colorBackgroundTableBorder: '#cdcdcd',
+	roadRageFont: 'Road Rage, sans-serif',
+	poppinsFont: 'Poppins, sans-serif',
+}

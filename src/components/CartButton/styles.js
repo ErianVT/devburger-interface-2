@@ -7,9 +7,9 @@ export const ContainerButton = styled.button`
 	border: 0;
 	border-radius: 5px;
 	font-size: 30px;
-	color: #fff;
+	color: ${(props) => props.theme.white};
 
 	&:hover {
-		background-color: #b57300;
+		background-color: ${(props) => props.theme.secondOrange};
 	}
 `

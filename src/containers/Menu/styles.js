@@ -25,7 +25,7 @@ export const Banner = styled.div`
 	position: relative;
 
 	background: url('${BannerMenu}') no-repeat;
-	background-color: #1f1f1f;
+	background-color: ${(props) => props.theme.mainBlack};
 	background-position: center;
 	background-size: cover;
 
@@ -33,7 +33,7 @@ export const Banner = styled.div`
 		font-family: "Road Rage", sans-serif;
 		font-size: 80px;
 		line-height: 65px;
-		color: #fff;
+		color: ${(props) => props.theme.white};
 		position: absolute;
 
 		right: 20%;
@@ -41,7 +41,7 @@ export const Banner = styled.div`
 
 		span {
 			display: block;
-			color: #fff;
+			color: ${(props) => props.theme.white};
 			font-size: 20px;
 		}
 	}
@@ -58,13 +58,16 @@ export const CategoryButton = styled(Link)`
 	text-decoration: none;
 	cursor: pointer;
 	background: none;
-	color: ${(props) => (props.$isActiveCategory ? ' #ff8c05' : '#5d5d5e')};
+	color: ${(props) =>
+		props.$isActiveCategory ? (props) => props.theme.orange : '#5d5d5e'};
 	font-size: 24px;
 	font-weight: 600;
 	padding-bottom: 5px;
 	line-height: 20px;
 	border: none;
-	border-bottom: ${(props) => props.$isActiveCategory && '3px solid #ff8c05'};
+	border-bottom: ${(props) =>
+		props.$isActiveCategory &&
+		`3px solid ${(props) => props.theme.secondOrange}`};
 	animation: ${(props) =>
 		props.$isActiveCategory && ' subirEDescer 2s ease-in-out infinite'};
 
@@ -92,7 +95,7 @@ export const ProductsContainer = styled.div`
 export const HomeIcon = styled(FiHome)`
 	width: 30px;
 	height: 30px;
-	color: #fff;
+	color: ${(props) => props.theme.white};
 	cursor: pointer;
 	position: absolute;
 	z-index: 2;
@@ -100,6 +103,6 @@ export const HomeIcon = styled(FiHome)`
 	left: 15px;
 
 	&:hover {
-		color: #ff6600;
+		color: ${(props) => props.theme.orangeHeader};
 	}
 `

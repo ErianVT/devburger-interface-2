@@ -40,7 +40,7 @@ export const RightContainer = styled.div`
 	max-width: 50%;
 
 	p {
-		color: #fff;
+		color: ${(props) => props.theme.white};
 		font-size: 18px;
 		font-weight: 800;
 		text-align: center;
@@ -61,7 +61,7 @@ export const ContainerLogin = styled.div`
 export const Title = styled.h2`
 	font-family: "Road Rage", sans-serif;
 	font-size: 50px;
-	color: #fff;
+	color: ${(props) => props.theme.white};
 	text-align: center;
 `
 
@@ -91,7 +91,7 @@ export const InputContainer = styled.div`
 	label {
 		font-size: 18px;
 		font-weight: 600;
-		color: #fff;
+		color: ${(props) => props.theme.white};
 	}
 
 	p {
@@ -104,5 +104,5 @@ export const InputContainer = styled.div`
 `
 export const Link = styled(ReactLink)`
 	text-decoration: none;
-	color: #fff;
+	color: ${(props) => props.theme.white};
 `
