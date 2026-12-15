@@ -89,7 +89,7 @@ export const ProductsContainer = styled.div`
 	gap: 60px;
 	justify-content: center;
 	max-width: 1280;
-	margin: 50px 5%;
+	margin: 50px 5% 0px 5%;
 `
 
 export const HomeIcon = styled(FiHome)`
