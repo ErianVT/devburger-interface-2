@@ -4,6 +4,7 @@ export const standardTheme = {
 	secondOrange: '#b57300',
 	orangeDark: '#ff3205',
 	white: '#fff',
+	secondWhite: '#f0f0f0',
 	strongColorText: '#363636',
 	mainBlack: '#1f1f1f',
 	footerOrange: '#ef6001',
