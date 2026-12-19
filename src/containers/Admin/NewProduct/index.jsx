@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Controller, useForm } from 'react-hook-form'
+import { toast } from 'react-toastify'
 
 import { yupResolver } from '@hookform/resolvers/yup'
 import { ImageIcon } from '@phosphor-icons/react'
@@ -18,11 +19,33 @@ import {
 	SubmitButton,
 } from './styles'
 
+const MAX_FILE_SIZE = 5 * 1024 * 1024
+
 const schema = yup.object({
-	name: yup.string().required(),
-	price: yup.number().positive().required(),
-	category: yup.object().required(),
-	file: yup.mixed(),
+	name: yup.string().required('Digite o nome do produto'),
+	price: yup
+		.number()
+		.positive()
+		.required('Digite o preço do produto')
+		.typeError('Digite o preço do produto'),
+	category: yup.object().required('Escolha uma Categoria'),
+	file: yup
+		.mixed()
+		.test('required', 'Escolha um arquivo para continuar', (value) => {
+			return value && value.length > 0
+		})
+		.test('fileSize', 'Carregue arquivos até 5mg', (value) => {
+			if (!value || value.length === 0) return true
+
+			return value[0].size <= MAX_FILE_SIZE
+		})
+		.test('type', 'Carregue apenas imagens PNG ou JPEG', (value) => {
+			return (
+				value &&
+				value.length > 0 &&
+				(value[0].type === 'image/jpeg' || value[0].type === 'image/png')
+			)
+		}),
 })
 
 export function NewProduct() {
@@ -46,8 +69,20 @@ export function NewProduct() {
 	} = useForm({
 		resolver: yupResolver(schema),
 	})
-	const onSubmit = (data) => {
-		console.log(data)
+
+	const onSubmit = async (data) => {
+		const productFormData = new FormData()
+
+		productFormData.append('name', data.name)
+		productFormData.append('price', data.price * 100)
+		productFormData.append('category_id', data.category.id)
+		productFormData.append('file', data.file[0])
+
+		await toast.promise(api.post('/products', productFormData), {
+			pending: 'Adicionando o Produto...',
+			success: 'Produto Criado com sucesso',
+			error: 'Falha ao adicionar o produto, tente novamente',
+		})
 	}
 
 	return (
@@ -79,6 +114,7 @@ export function NewProduct() {
 						/>
 						{fileName || 'Upload do Produto'}
 					</LabelUpload>
+					<ErrorMessage>{errors?.file?.message}</ErrorMessage>
 				</InputGroup>
 
 				<InputGroup>
@@ -87,7 +123,7 @@ export function NewProduct() {
 					<Controller
 						name="category"
 						control={control}
-						render={(field) => (
+						render={({ field }) => (
 							<Select
 								{...field}
 								options={categories}
@@ -98,6 +134,7 @@ export function NewProduct() {
 							/>
 						)}
 					/>
+					<ErrorMessage>{errors?.category?.message}</ErrorMessage>
 				</InputGroup>
 
 				<SubmitButton>Adicionar Produto</SubmitButton>
