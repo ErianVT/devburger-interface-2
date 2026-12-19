@@ -8,6 +8,7 @@ export const standardTheme = {
 	strongColorText: '#363636',
 	mainBlack: '#1f1f1f',
 	darkGray: '#625e5e',
+	darkRed: '#cf3057',
 	footerOrange: '#ef6001',
 	orangeHeader: '#ff6600',
 	titleColor: '#75ea00',
