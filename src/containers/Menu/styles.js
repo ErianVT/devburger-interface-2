@@ -62,7 +62,7 @@ export const CategoryButton = styled(Link)`
 		props.$isActiveCategory ? (props) => props.theme.orange : '#5d5d5e'};
 	font-size: 24px;
 	font-weight: 600;
-	padding-bottom: 5px;
+	padding-bottom: 10px;
 	line-height: 20px;
 	border: none;
 	border-bottom: ${(props) =>
@@ -80,6 +80,15 @@ export const CategoryButton = styled(Link)`
 			transform: translateY(-3px); /* Sobe 15 pixels na metade do tempo */
 		}
 	}
+	&::after {
+		content: "";
+		position: absolute;
+		bottom: 0;
+		width: 56px;
+		height: 4px;
+		background-color: ${(props) => props.theme.orange};
+		left: calc(50% - 28px);
+	}
 `
 
 export const ProductsContainer = styled.div`
@@ -90,19 +99,4 @@ export const ProductsContainer = styled.div`
 	justify-content: center;
 	max-width: 1280;
 	margin: 50px 5% 0px 5%;
-`
-
-export const HomeIcon = styled(FiHome)`
-	width: 30px;
-	height: 30px;
-	color: ${(props) => props.theme.white};
-	cursor: pointer;
-	position: absolute;
-	z-index: 2;
-	top: 15px;
-	left: 15px;
-
-	&:hover {
-		color: ${(props) => props.theme.orangeHeader};
-	}
 `

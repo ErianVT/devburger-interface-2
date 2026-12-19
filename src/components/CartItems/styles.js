@@ -18,7 +18,7 @@ export const ButtonGroup = styled.div`
 		color: ${(props) => props.theme.white};
 		border: none;
 		border-radius: 4px;
-		background-color: #ffa200;
+		background-color: ${(props) => props.theme.secondTitleColor};
 		transition: all 0.4s ease-in-out;
 		&:hover {
 			background-color: #d58907;

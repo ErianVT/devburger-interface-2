@@ -9,7 +9,6 @@ import {
 	CategoryButton,
 	CategoryMenu,
 	Container,
-	HomeIcon,
 	ProductsContainer,
 } from './styles'
 
@@ -68,7 +67,6 @@ export function Menu() {
 	return (
 		<Container>
 			<Banner>
-				<HomeIcon onClick={() => navigate('/')} />
 				<h1>
 					O MELHOR
 					<br /> HAMBURGER
